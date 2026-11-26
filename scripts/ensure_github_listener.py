@@ -31,8 +31,16 @@ def github_request(method, path, token, body=None):
             return response.status, response.read()
     except HTTPError as error:
         detail = error.read().decode("utf-8", errors="replace")
+        permission_hint = (
+            " Verify GH_TOKEN is a fine-grained token for this repository "
+            "with Actions read/write permission and that the token owner has "
+            "write access."
+            if error.code == 403 and method == "POST"
+            else ""
+        )
         raise RuntimeError(
             f"GitHub API request failed with HTTP {error.code}: {detail}"
+            f"{permission_hint}"
         ) from error
 
 
@@ -74,8 +82,10 @@ def main():
         token,
         body={"ref": ref},
     )
-    if status != 204:
-        raise RuntimeError(f"Expected HTTP 204 from workflow dispatch, got {status}")
+    if status not in {200, 204}:
+        raise RuntimeError(
+            f"Expected HTTP 200 or 204 from workflow dispatch, got {status}"
+        )
     print(f"Dispatched listener workflow for {repository}@{ref}.")
 
 
