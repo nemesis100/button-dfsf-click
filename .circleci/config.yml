@@ -4,6 +4,7 @@ jobs:
   ensure-github-listener:
     docker:
       - image: cimg/python:3.12
+    resource_class: small
     steps:
       - checkout
       - run:
