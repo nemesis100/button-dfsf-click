@@ -5,8 +5,8 @@ import threading
 
 dotenv.load_dotenv()
 
-channel = os.getenv('channel')
-configured_tokens = os.getenv('BOT_TOKENS', '')
+channel = os.getenv('C_ID')
+configured_tokens = os.getenv('BOT_TOKS', '')
 tokens = [
     token.strip()
     for token in configured_tokens.replace(',', '\n').splitlines()
