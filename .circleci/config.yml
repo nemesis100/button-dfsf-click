@@ -1,0 +1,16 @@
+version: 2.1
+
+jobs:
+  ensure-github-listener:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+      - run:
+          name: Ensure GitHub Actions listener is running
+          command: python scripts/ensure_github_listener.py
+
+workflows:
+  ensure-github-listener:
+    jobs:
+      - ensure-github-listener
