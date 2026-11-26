@@ -10,7 +10,6 @@ WORKFLOW_FILE = "listener.yml"
 ACTIVE_STATUSES = {"queued", "in_progress", "waiting", "requested", "pending"}
 API_VERSION = "2026-03-10"
 
-
 def has_active_run(runs):
     return any(run.get("status") in ACTIVE_STATUSES for run in runs)
 
